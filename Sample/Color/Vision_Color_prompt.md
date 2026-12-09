@@ -11,3 +11,6 @@ LED 点灯色・HSV 占有率判定サンプル です。同梱の `TestImages/`
 ## 実行手順
 1. `Vision.exe` の「フォルダを開く」から `TestImages` フォルダを選択して撮像・判定を確認します。
 2. `VisionEmulator.exe` を使用する場合は `Vision_Color.vemu.xml` を読み込んで配信を開始します。
+
+## 引数補足
+* `Vis_CheckColor` の第 3 引数は最小占有率(%)（サンプル値 `"15"`）、第 4 引数は最小ピクセル数 `MinPx`（サンプル値 `"50"`）を指定します。
