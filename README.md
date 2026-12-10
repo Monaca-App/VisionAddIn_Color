@@ -15,25 +15,70 @@
 
 ## 📖 概要
 
-**VisionAddIn_Color** は、Excel 外観自動化アドイン **[VisionAddIn](https://github.com/Monaca-App/VisionAddIn)** 上で動作する **HSV 色空間による LED 点灯色・点滅判定専用アドオン（`VisionAnalysis.Color.dll`）** です。
+> [!TIP]
+> **Excel と市販カメラだけで、目視の「LED 点灯色・消灯チェック」をワンクリック自動化！**  
+> **VisionAddIn_Color** を使えば、基板・電源ユニット・制御盤のインジケータ LED が「赤・緑・青・黄・白・消灯」のどの状態かを自動判定し、 **合否結果（`OK:GREEN(42.5%)`）と判定枠つき証跡画像** を Excel 検査成績書へそのまま自動記録できます。  
+> 外部ライブラリ不要・プログラミング不要で、ライセンス未配置でも **10 分間試用モード** と **テスト画像／VisionEmulator** ですぐに体験できます。
 
-基板検査・電源装置検査・制御盤検査などで目視確認に頼りがちなインジケータ LED の点灯色（赤・緑・青・黄・白・消灯）および点滅状態を、市販 USB カメラと標準 `.xlsx` ワークシートだけで自動合否判定します。軽量な自前 HSV 解析エンジンとリアルタイム HSV ヒストグラム調整 UI により、照明環境に合わせたしきい値チューニングも直感的に行えます。
+**VisionAddIn_Color** は、Excel 外観自動化アドイン **[VisionAddIn](https://github.com/Monaca-App/VisionAddIn)** 上で動作する **HSV 色空間による LED 点灯色・点滅判定専用アドオン（`VisionAnalysis.Color.dll`）** です。
 
 > [!NOTE]
 > **公開ステータスおよび利用前提**  
 > 本アドオンは実装完了済み（Active / v0.9.7）の選択購入型アドオンです。  
-> [VisionAddIn 本体](https://github.com/Monaca-App/VisionAddIn) 上で動作します（対応ライセンスファイル：`VisionAddIn_Color.License`、ライセンス未配置時は 10 分間の期間限定試用モードで動作）。詳細マニュアルは **[Color 取扱説明書](./Manual/Color/Color取扱説明書.Md)** 、システム設計仕様は **VisionAddIn設計仕様書.md** をご参照ください。
+> [VisionAddIn 本体](https://github.com/Monaca-App/VisionAddIn) 上で動作します（対応ライセンスファイル：`VisionAddIn_Color.License`、ライセンス未配置時は 10 分間の期間限定試用モードで動作）。詳しい手順・チューニング方法は **[Color 取扱説明書](./Manual/Color/Color取扱説明書.Md)** 、システム設計仕様は **VisionAddIn設計仕様書.md** をご参照ください。
+
+---
+
+## 🌟 導入メリット（Before / After）
+
+| 比較項目 | 導入前（目視チェック・手入力） | 導入後（VisionAddIn_Color 導入） |
+| :--- | :--- | :--- |
+| **判定基準の安定性** | 照明や作業者によって「緑と黄」「暗点灯と消灯」の判断がぶれる | HSV 色空間の画素占有率（%）で毎回同一基準・客観数値で判定 |
+| **複数 LED の同時確認** | 8 個・16 個の LED を 1 つずつ目視確認して見落としが起きる | ROI を複数登録すれば 1 回の撮像で全 LED を一瞬で一括判定 |
+| **検査証跡の保全** | 「OK」と手入力するだけで点灯状態の証拠が残らない | `OK:GREEN(42.5%)` と判定枠つき画像を Excel 成績書へ自動貼付 |
+| **導入・検証の手軽さ** | 専用画像処理装置の導入に高額コストと専門技術が必要 | 市販 USB カメラ＋Excel で即導入。カメラなしでも `FILE:<dir>` で検証可 |
+
+---
+
+## 🏭 こんな現場・業務におすすめ（活用シーン）
+
+| 現場・業務 | 自動化できる検査内容 | 期待色指定の例 |
+| :--- | :--- | :--- |
+| **電子基板・電源装置の通電試験** | `POWER` の緑点灯と `ERROR` の消灯を同時判定 | `GREEN` / `OFF` |
+| **制御盤・PLC 表示灯の出荷検査** | 運転（緑）・待機（黄）・異常（赤）・通信（青）の多色点灯チェック | `GREEN` / `YELLOW` / `RED` / `BLUE` |
+| **通信機器・ルータの起動ステータス確認** | どの色が何 % 光っているかを自動検出（`AUTO`）＋点滅監視記録 | `AUTO` ＋ `P4` 点滅監視 ms |
+| **家電・操作パネルのバックライト確認** | 白色 LED の点灯有無・光量不足（占有率低下）の検出 | `WHITE` |
 
 ---
 
 ## ✨ 主な機能・特徴
 
-1. **照明変動に強い HSV 色空間判定 ＆ 画素占有率出力**
-   * ROI 内を HSV 色空間へ変換し、`RED` / `GREEN` / `BLUE` / `YELLOW` / `WHITE` / `OFF`（またはカスタム HSV 範囲）の画素占有率（%）を算出して定量的に合否判定（例：`OK:GREEN(42.5%)`）します。
-2. **連続フレームサンプリングによる常時点灯／点滅／消灯の自動識別**
-   * 点滅監視時間（例：`500` ms）を指定するだけで、複数フレームの輝度・色変化から常時点灯と点滅（エラー点滅等）を確実に識別します。
+1. **照明変動に強い 6 色 HSV 色空間判定 ＆ 自動検出（`AUTO`）**
+   * ROI 内の全画素を RGB → HSV へ変換し、`RED` / `GREEN` / `BLUE` / `YELLOW` / `WHITE` / `OFF` の 6 クラスへ分類。期待色の画素占有率（%）が最小占有率（既定 `15%`）以上かで定量的に合否判定（例：`OK:GREEN(42.5%)`）します。`AUTO` 指定時は最頻色を自動検出します。
+2. **点滅監視記録 ＆ 複数 ROI 連続判定に対応**
+   * 1 枚の撮像フレームから複数の LED ROI を連続判定でき、`P4`（点滅監視 ms）を指定すると監視時間情報付きで結果出力（例：`OK:GREEN(42.5%) [BlinkMonitor=500ms]`）します。
 3. **軽量・外部ネイティブ依存ゼロの自前エンジン**
-   * OpenCV などの大型ネイティブライブラリを一切不要とする軽量実装で、起動・判定ともに高速動作します。
+   * OpenCV などの大型ネイティブライブラリを一切不要とする純 C# 実装で、起動・判定ともに高速動作します。
+
+---
+
+## 🚀 最短 3 ステップ導入イメージ ＆ マクロ記述例
+
+1. **カメラ（または `FILE:.\TestImages`）を開く**（実機カメラは AE / AWB を固定）
+2. **LED 発光部に検査枠（ROI）を登録する**
+3. **Excel シートから `Vis_CheckColor` を実行するだけ！**
+
+```csv
+,SEQUENCE, 010, Cam_Open, "FILE:.\TestImages"
+,SEQUENCE, 020, Cam_SetROI, "ROI_LED1", "0.40,0.40,0.20,0.20"
+,SEQUENCE, 030, Cam_Capture
+,SEQUENCE, 040, Vis_CheckColor, "ROI_LED1", "GREEN", "15", "500"
+,SEQUENCE, 050, Cam_PasteToCell, "B10", "320,240"
+,SEQUENCE, 060, Cam_Close
+```
+
+* **合格時のセル出力例**: `OK:GREEN(42.5%) [BlinkMonitor=500ms]`
+* **不合格時のセル出力例**: `NG:OFF(98.2%)` ／ `NG:RED(38.0%)`
 
 ---
 
@@ -41,7 +86,7 @@
 
 | コマンド名 | 引数（Param 1 〜 Param 4） | 結果セル戻り値 | 主な用途 |
 | :--- | :--- | :--- | :--- |
-| **`Vis_CheckColor`** | `P1`: ROI 名<br>`P2`: 期待色（`RED` / `GREEN` / `BLUE` / `YELLOW` / `WHITE` / `OFF` / `AUTO`）<br>`P3`: 最小占有率%（既定 `15`）<br>`P4`: 点滅監視 ms（任意） | `OK:GREEN(42.5%)` ／ `NG:OFF(0.2%)` | 電源・ステータス LED の点灯色・消灯・点滅自動合否判定 |
+| **`Vis_CheckColor`** | `P1`: ROI 名<br>`P2`: 期待色（`RED` / `GREEN` / `BLUE` / `YELLOW` / `WHITE` / `OFF` / `AUTO`、省略時 `AUTO`）<br>`P3`: 最小占有率%（0〜100、既定 `15`）<br>`P4`: 点滅監視 ms（任意） | `OK:GREEN(42.5%)` ／ `NG:OFF(0.2%)` | 電源・ステータス LED の点灯色・消灯・点滅自動合否判定 |
 
 ---
 
@@ -75,5 +120,6 @@
 
 * **開発元**: [Monaca アプリ工房 (Monaca App Store)](https://github.com/Monaca-App/store)
 * **本体製品ページ**: [VisionAddIn - Excel 検査工程・外観自動化アドイン](https://github.com/Monaca-App/VisionAddIn)
+* **詳細マニュアル**: [Color 取扱説明書](./Manual/Color/Color取扱説明書.Md)
 * **Copyright**: Copyright (C) Monaca App Store 2026 All rights reserved.
 * **お問い合わせ**: ご要望やお問い合わせは GitHub の Issue までお気軽にご連絡ください。

@@ -1,6 +1,12 @@
-ï»¿COMMAND, "Vision_Color", "RESULT"
-; LED ç‚¹ç¯è‰²ãƒ»HSV å æœ‰ç‡åˆ¤å®šã‚µãƒ³ãƒ—ãƒ«
-,PARAM, IMG_DIR, Text, "ãƒ†ã‚¹ãƒˆç”»åƒãƒ•ã‚©ãƒ«ãƒ€", "FILE:.\TestImages"
+; ==============================================================================
+; Vision Macro Script: Vision_Color
+; ¶¬AI: Antigravity (Gemini 4 Carbon (Medium))
+; ==============================================================================
+
+COMMAND, "Vision_Color", "RESULT"
+; LED “_“”FEHSV è—L—¦”»’èƒTƒ“ƒvƒ‹
+,PARAM, IMG_DIR, Text, "ƒeƒXƒg‰æ‘œƒtƒHƒ‹ƒ_", "FILE:.\TestImages"
+
 ,SEQUENCE, 010, Cam_Open, "$IMG_DIR$", "640x480", "Cam_Color"
 ,SEQUENCE, 020, Cam_SetROI, "ROI_MAIN", "0.15,0.15,0.70,0.70"
 ,SEQUENCE, 030, Cam_Capture, "FRAME_1"

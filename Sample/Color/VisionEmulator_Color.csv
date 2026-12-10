@@ -1,0 +1,19 @@
+; ==============================================================================
+; Vision Macro Script: VisionEmulator_Color
+; 目的: VisionEmulator 仮想LEDカメラ (Port 18101) と連携した LED 点灯色判定サンプル
+; 生成AI: Antigravity
+; ==============================================================================
+
+COMMAND, "VisionEmulator_Color", "RESULT"
+; VisionEmulator 連携 LED 点灯色・HSV 占有率判定サンプル
+,PARAM, CAM_URL, Text, "仮想カメラURL", "http://127.0.0.1:18101/snapshot.png"
+,PARAM, EXPECTED_COLOR, Text, "期待LED色", "GREEN"
+,PARAM, MIN_RATIO, Text, "最小占有率(%)", "15"
+
+,SEQUENCE, 010, Cam_Open, "$CAM_URL$", "640x480", "Vision_Color_Cam"
+,SEQUENCE, 020, Cam_SetROI, "ROI_LED1", "0.35,0.35,0.30,0.30"
+,SEQUENCE, 030, Cam_Capture, "FRAME_1"
+,SEQUENCE, 040, Vis_CheckColor, "ROI_LED1", "$EXPECTED_COLOR$", "$MIN_RATIO$"
+,SEQUENCE, 050, Cam_PasteToCell, "G10:K20", "ANNOTATED", "FIT"
+,SEQUENCE, 060, Cam_Close
+,SEQUENCE, 070, Exit
