@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<VisionCameraProfile Name="Profile_Color" Version="1">
+  <Source Mode="MJPEG" Path="http://127.0.0.1:18101/snapshot.png" />
+  <Camera AutoExposure="false" ExposureValue="-6" AutoWhiteBalance="false" WhiteBalanceKelvin="5000" AutoFocus="false" FocusValue="0.5" GainDb="0" PreferredWidth="640" PreferredHeight="480" />
+  <Rois>
+    <Roi Name="ROI_LED1" X="0.35" Y="0.35" Width="0.3" Height="0.3" Normalized="true" InspectionMode="LedColor" ExpectedLedColor="Green" />
+  </Rois>
+  <Extensions Mode="Combined">
+    <Extension FeatureId="color" />
+  </Extensions>
+  <ExtensionDefaults />
+</VisionCameraProfile>
