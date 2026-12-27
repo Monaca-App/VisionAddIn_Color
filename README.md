@@ -25,7 +25,7 @@
 > [!NOTE]
 > **公開ステータスおよび利用前提**  
 > 本アドオンは実装完了済み（Active / v0.9.7）の選択購入型アドオンです。  
-> [VisionAddIn 本体](https://github.com/Monaca-App/VisionAddIn) 上で動作します（対応ライセンスファイル：`VisionAddIn_Color.License`、ライセンス未配置時は 10 分間の期間限定試用モードで動作）。詳しい手順・チューニング方法は **[Color 取扱説明書](./Manual/Color/Color取扱説明書.Md)** 、システム設計仕様は **VisionAddIn設計仕様書.md** をご参照ください。
+> [VisionAddIn 本体](https://github.com/Monaca-App/VisionAddIn) 上で動作します（対応ライセンスファイル：`VisionAddIn_Color.License`、ライセンス未配置時は 10 分間の期間限定試用モードで動作）。詳しい手順・チューニング方法は **[Color 取扱説明書](./Manual/Color/Color取扱説明書.Md)** をご参照ください。
 
 ---
 
